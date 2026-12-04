@@ -7,3 +7,9 @@
 | LSP (sustitución de Liskov) | `Bicicleta.getPlaca` y `ClienteMensualidad.pagar` | Las subclases lanzan `UnsupportedOperationException` en métodos que la superclase promete | Cualquier código nuevo que reciba un `Vehiculo` o un `Cliente` puede fallar |
 | ISP (segregación de interfaces) | `OperacionesParqueadero`, implementada por `Taquillero` y `Administrador` | La interfaz obliga a implementar métodos que no se usan: unos lanzan excepción y otros quedan vacíos | Agregar una operación obliga a modificar todos los roles |
 | DIP (inversión de dependencias) | `ParqueaderoService` (atributos `repositorio` y `notificador`) | Crea con `new` las clases concretas de las que depende | Cambiar a notificación por otro medio o a otra forma de guardar obliga a modificar el servicio |
+
+## Parte 2. Refactorización.
+ 
+### SRP, paso 1: impresión de tiquetes
+ 
+- `impresion/FormatoDinero`: reúne el formato de dinero, que estaba repetido.
