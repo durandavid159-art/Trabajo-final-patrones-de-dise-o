@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.Locale;
 
 import impresion.FormatoDinero;
+import impresion.ImpresoraTiquetes;
 import modelo.Bicicleta;
 import modelo.Cliente;
 import modelo.ClienteMensualidad;
@@ -17,11 +18,16 @@ public class ParqueaderoService {
 
     private RepositorioMemoria repositorio = new RepositorioMemoria();
     private NotificadorCorreo notificador = new NotificadorCorreo();
+    private ImpresoraTiquetes impresora;
 
     private double totalEfectivo = 0;
     private double totalTarjeta = 0;
     private double totalNequi = 0;
     private int consecutivoNequi = 1000;
+
+    public ParqueaderoService(ImpresoraTiquetes impresora) {
+        this.impresora = impresora;
+    }
 
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
         String identificador;
@@ -60,16 +66,7 @@ public class ParqueaderoService {
         registro.horaEntrada = hora;
         registro.activo = true;
         repositorio.guardar(registro);
-
-        System.out.println("==============================");
-        System.out.println("     PARQUEADERO EL PARQUE");
-        System.out.println("      TIQUETE DE ENTRADA");
-        System.out.println("==============================");
-        System.out.println("Vehiculo: " + vehiculo.getTipo() + " " + identificador);
-        System.out.println("Cliente:  " + cliente.getNombre());
-        System.out.println("Entrada:  " + hora.toLocalTime());
-        System.out.println("==============================");
-        System.out.println();
+        impresora.imprimirEntrada(registro);
     }
 
     public void registrarSalida(String identificador, LocalDateTime hora, String medioPago) {
@@ -133,26 +130,7 @@ public class ParqueaderoService {
         registro.valor = valor;
         registro.medioPago = medioPago;
         registro.activo = false;
-
-        System.out.println("==============================");
-        System.out.println("     PARQUEADERO EL PARQUE");
-        System.out.println("      TIQUETE DE SALIDA");
-        System.out.println("==============================");
-        System.out.println("Vehiculo: " + registro.tipo + " " + registro.identificador);
-        System.out.println("Cliente:  " + registro.cliente.getNombre());
-        System.out.println("Entrada:  " + registro.horaEntrada.toLocalTime());
-        System.out.println("Salida:   " + hora.toLocalTime());
-        System.out.println("Tiempo:   " + horas + " h");
-        if (registro.cliente instanceof ClienteMensualidad) {
-            System.out.println("Valor:    Mensualidad");
-        } else {
-            System.out.println("Valor:    " + String.format(Locale.ROOT, "$%,.0f", valor).replace(',', '.'));
-        }
-        System.out.println("Pago:     " + medioPago);
-        if (!referencia.equals("")) {
-            System.out.println("Ref.:     " + referencia);
-        }
-        System.out.println("==============================");
+        impresora.imprimirSalida(registro, horas, referencia);
 
         if (registro.cliente.getCorreo() != null) {
             notificador.enviar(registro.cliente.getCorreo(), "Salida registrada",
