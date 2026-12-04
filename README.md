@@ -13,3 +13,4 @@
 ### SRP, paso 1: impresión de tiquetes
  
 - `impresion/FormatoDinero`: reúne el formato de dinero, que estaba repetido.
+- `impresion/ImpresoraTiquetes`: imprime los tiquetes de entrada y de salida.
