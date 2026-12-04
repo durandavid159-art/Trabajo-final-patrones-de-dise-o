@@ -1,18 +1,9 @@
-## Getting Started
+## Parte 1. Análisis
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
-
-## Folder Structure
-
-The workspace contains two folders by default, where:
-
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
-
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
-
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+| Principio | Clase y método | Problema identificado | Cambio futuro que se vuelve difícil |
+|---|---|---|---|
+| SRP (responsabilidad única) | `ParqueaderoService.registrarSalida` | Calcula el valor, registra el pago, actualiza el registro, imprime el tiquete y envía el correo | Cambiar el diseño del tiquete obliga a modificar la misma clase que calcula los cobros |
+| OCP (abierto/cerrado) | `ParqueaderoService.registrarEntrada`, `registrarSalida`, `cerrarCaja` y `generarReporteMensual` | Usa `switch` y `if` según el tipo de vehículo y el medio de pago | Agregar la camioneta o Daviplata obliga a modificar métodos que ya funcionan |
+| LSP (sustitución de Liskov) | `Bicicleta.getPlaca` y `ClienteMensualidad.pagar` | Las subclases lanzan `UnsupportedOperationException` en métodos que la superclase promete | Cualquier código nuevo que reciba un `Vehiculo` o un `Cliente` puede fallar |
+| ISP (segregación de interfaces) | `OperacionesParqueadero`, implementada por `Taquillero` y `Administrador` | La interfaz obliga a implementar métodos que no se usan: unos lanzan excepción y otros quedan vacíos | Agregar una operación obliga a modificar todos los roles |
+| DIP (inversión de dependencias) | `ParqueaderoService` (atributos `repositorio` y `notificador`) | Crea con `new` las clases concretas de las que depende | Cambiar a notificación por otro medio o a otra forma de guardar obliga a modificar el servicio |
