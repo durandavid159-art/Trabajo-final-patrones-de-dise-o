@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.Locale;
 
+import impresion.FormatoDinero;
 import modelo.Bicicleta;
 import modelo.Cliente;
 import modelo.ClienteMensualidad;
@@ -163,10 +164,10 @@ public class ParqueaderoService {
     public void cerrarCaja() {
         double total = totalEfectivo + totalTarjeta + totalNequi;
         System.out.println("======= CIERRE DE CAJA =======");
-        System.out.println("Efectivo: " + String.format(Locale.ROOT, "$%,.0f", totalEfectivo).replace(',', '.'));
-        System.out.println("Tarjeta:  " + String.format(Locale.ROOT, "$%,.0f", totalTarjeta).replace(',', '.'));
-        System.out.println("Nequi:    " + String.format(Locale.ROOT, "$%,.0f", totalNequi).replace(',', '.'));
-        System.out.println("Total:    " + String.format(Locale.ROOT, "$%,.0f", total).replace(',', '.'));
+        System.out.println("Efectivo: " + FormatoDinero.formatear(totalEfectivo));
+        System.out.println("Tarjeta:  " + FormatoDinero.formatear(totalTarjeta));
+        System.out.println("Nequi:    " + FormatoDinero.formatear(totalNequi));
+        System.out.println("Total:    " + FormatoDinero.formatear(total));
         System.out.println("==============================");
         System.out.println();
         totalEfectivo = 0;
@@ -195,7 +196,7 @@ public class ParqueaderoService {
         System.out.println("Carros:     " + carros);
         System.out.println("Motos:      " + motos);
         System.out.println("Bicicletas: " + bicicletas);
-        System.out.println("Ingresos:   " + String.format(Locale.ROOT, "$%,.0f", ingresos).replace(',', '.'));
+        System.out.println("Ingresos:   " + FormatoDinero.formatear(ingresos));
         System.out.println("==============================");
         System.out.println();
     }
