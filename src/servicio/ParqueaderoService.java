@@ -2,7 +2,6 @@ package servicio;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
-import impresion.FormatoDinero;
 import impresion.ImpresoraReportes;
 import impresion.ImpresoraTiquetes;
 import modelo.Bicicleta;
@@ -164,13 +163,7 @@ public class ParqueaderoService {
                 ingresos = ingresos + r.valor;
             }
         }
-        System.out.println("====== REPORTE MENSUAL =======");
-        System.out.println("Carros:     " + carros);
-        System.out.println("Motos:      " + motos);
-        System.out.println("Bicicletas: " + bicicletas);
-        System.out.println("Ingresos:   " + FormatoDinero.formatear(ingresos));
-        System.out.println("==============================");
-        System.out.println();
+        impresoraReportes.imprimirReporte(carros, motos, bicicletas, ingresos);
     }
 
     public void enviarCorreoPromocional(String mensaje) {
