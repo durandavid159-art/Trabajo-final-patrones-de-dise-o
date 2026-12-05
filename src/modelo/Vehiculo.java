@@ -3,18 +3,18 @@ package modelo;
 public class Vehiculo {
 
     protected String placa;
-    protected String tipo;
+    protected TipoVehiculo tipoVehiculo;
 
-    public Vehiculo(String placa, String tipo) {
+    public Vehiculo(String placa, TipoVehiculo tipoVehiculo) {
         this.placa = placa;
-        this.tipo = tipo;
+        this.tipoVehiculo = tipoVehiculo;
     }
 
     public String getPlaca() {
         return placa;
     }
 
-    public String getTipo() {
-        return tipo;
+    public TipoVehiculo getTipoVehiculo() {
+        return tipoVehiculo;
     }
 }

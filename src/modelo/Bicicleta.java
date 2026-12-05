@@ -2,10 +2,12 @@ package modelo;
 
 public class Bicicleta extends Vehiculo {
 
+    public static final TipoVehiculo TIPO = new TipoBicicleta();
+
     private String codigoFicha;
 
     public Bicicleta(String codigoFicha) {
-        super(null, "BICICLETA");
+        super(null, TIPO);
         this.codigoFicha = codigoFicha;
     }
 
