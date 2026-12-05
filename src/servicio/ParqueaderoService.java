@@ -2,9 +2,8 @@ package servicio;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.util.Locale;
-
 import impresion.FormatoDinero;
+import impresion.ImpresoraReportes;
 import impresion.ImpresoraTiquetes;
 import modelo.Bicicleta;
 import modelo.Cliente;
@@ -19,14 +18,16 @@ public class ParqueaderoService {
     private RepositorioMemoria repositorio = new RepositorioMemoria();
     private NotificadorCorreo notificador = new NotificadorCorreo();
     private ImpresoraTiquetes impresora;
+    private ImpresoraReportes impresoraReportes;
 
     private double totalEfectivo = 0;
     private double totalTarjeta = 0;
     private double totalNequi = 0;
     private int consecutivoNequi = 1000;
 
-    public ParqueaderoService(ImpresoraTiquetes impresora) {
+    public ParqueaderoService(ImpresoraTiquetes impresora, ImpresoraReportes impresoraReportes) {
         this.impresora = impresora;
+        this.impresoraReportes = impresoraReportes;
     }
 
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
@@ -140,14 +141,7 @@ public class ParqueaderoService {
     }
 
     public void cerrarCaja() {
-        double total = totalEfectivo + totalTarjeta + totalNequi;
-        System.out.println("======= CIERRE DE CAJA =======");
-        System.out.println("Efectivo: " + FormatoDinero.formatear(totalEfectivo));
-        System.out.println("Tarjeta:  " + FormatoDinero.formatear(totalTarjeta));
-        System.out.println("Nequi:    " + FormatoDinero.formatear(totalNequi));
-        System.out.println("Total:    " + FormatoDinero.formatear(total));
-        System.out.println("==============================");
-        System.out.println();
+        impresoraReportes.imprimirCierre(totalEfectivo, totalTarjeta, totalNequi);
         totalEfectivo = 0;
         totalTarjeta = 0;
         totalNequi = 0;

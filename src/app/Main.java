@@ -2,6 +2,7 @@ package app;
 
 import java.time.LocalDateTime;
 
+import impresion.ImpresoraReportes;
 import impresion.ImpresoraTiquetes;
 import modelo.Bicicleta;
 import modelo.Carro;
@@ -15,7 +16,7 @@ import servicio.ParqueaderoService;
 public class Main {
 
     public static void main(String[] args) {
-        ParqueaderoService servicio = new ParqueaderoService(new ImpresoraTiquetes());
+        ParqueaderoService servicio = new ParqueaderoService(new ImpresoraTiquetes(), new ImpresoraReportes());
         Taquillero taquillero = new Taquillero("Pedro", servicio);
         Administrador administrador = new Administrador("Laura", servicio);
 
