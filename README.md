@@ -14,3 +14,8 @@
  
 - `impresion/FormatoDinero`: reúne el formato de dinero, que estaba repetido.
 - `impresion/ImpresoraTiquetes`: imprime los tiquetes de entrada y de salida.
+- `ParqueaderoService` recibe la impresora por el constructor y `Main` la crea.
+ 
+### SRP, paso 2: cierre de caja y reporte
+ 
+- `impresion/ImpresoraReportes`: imprime el cierre de caja y el reporte mensual.
