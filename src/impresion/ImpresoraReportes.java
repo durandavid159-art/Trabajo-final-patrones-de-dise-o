@@ -4,12 +4,13 @@ import java.util.Map;
 
 public class ImpresoraReportes {
 
-    public void imprimirCierre(double efectivo, double tarjeta, double nequi) {
-        double total = efectivo + tarjeta + nequi;
+    public void imprimirCierre(Map<String, Double> totales) {
+        double total = 0;
         System.out.println("======= CIERRE DE CAJA =======");
-        System.out.println("Efectivo: " + FormatoDinero.formatear(efectivo));
-        System.out.println("Tarjeta:  " + FormatoDinero.formatear(tarjeta));
-        System.out.println("Nequi:    " + FormatoDinero.formatear(nequi));
+        for (Map.Entry<String, Double> linea : totales.entrySet()) {
+            System.out.printf("%-9s %s%n", linea.getKey() + ":", FormatoDinero.formatear(linea.getValue()));
+            total = total + linea.getValue();
+        }
         System.out.println("Total:    " + FormatoDinero.formatear(total));
         System.out.println("==============================");
         System.out.println();

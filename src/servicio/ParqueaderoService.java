@@ -15,6 +15,7 @@ import modelo.Registro;
 import modelo.TipoVehiculo;
 import modelo.Vehiculo;
 import notificacion.NotificadorCorreo;
+import pago.MedioPago;
 import repositorio.RepositorioMemoria;
 
 public class ParqueaderoService {
@@ -25,19 +26,21 @@ public class ParqueaderoService {
     private ImpresoraReportes impresoraReportes;
     private List<TipoVehiculo> tiposVehiculo;
 
-    private double totalEfectivo = 0;
-    private double totalTarjeta = 0;
-    private double totalNequi = 0;
-    private int consecutivoNequi = 1000;
 
-    public ParqueaderoService(ImpresoraTiquetes impresora, ImpresoraReportes impresoraReportes, List<TipoVehiculo> tiposVehiculo) {
+    private List<MedioPago> mediosPago;
+    private Map<String, Double> totales = new LinkedHashMap<>();
+
+    public ParqueaderoService(ImpresoraTiquetes impresora, ImpresoraReportes impresoraReportes, List<TipoVehiculo> tiposVehiculo, List<MedioPago> mediosPago) {
         this.impresora = impresora;
         this.impresoraReportes = impresoraReportes;
         this.tiposVehiculo = tiposVehiculo;
+        this.mediosPago = mediosPago;
     }
 
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
+
         String identificador;
+
         if (vehiculo instanceof Bicicleta) {
             identificador = ((Bicicleta) vehiculo).getCodigoFicha();
         } else {
@@ -62,7 +65,9 @@ public class ParqueaderoService {
     }
 
     public void registrarSalida(String identificador, LocalDateTime hora, String medioPago) {
+
         Registro registro = repositorio.buscarActivo(identificador);
+
         if (registro == null) {
             System.out.println("No se encontro el vehiculo " + identificador);
             System.out.println();
@@ -75,7 +80,7 @@ public class ParqueaderoService {
             horas = horas + 1;
         }
 
-         double valor = registro.tipoVehiculo.calcularTarifa(horas);
+        double valor = registro.tipoVehiculo.calcularTarifa(horas);
         if (registro.cliente.isEstudiante()) {
             valor = valor - (valor * 0.10);
         }
@@ -83,25 +88,15 @@ public class ParqueaderoService {
             valor = 0;
         }
 
-        String referencia = "";
-        switch (medioPago) {
-            case "EFECTIVO":
-                totalEfectivo = totalEfectivo + valor;
-                break;
-            case "TARJETA":
-                valor = valor + (valor * 0.03);
-                totalTarjeta = totalTarjeta + valor;
-                break;
-            case "NEQUI":
-                consecutivoNequi++;
-                referencia = "NEQUI-" + consecutivoNequi;
-                totalNequi = totalNequi + valor;
-                break;
-            default:
-                System.out.println("Medio de pago no valido: " + medioPago);
-                System.out.println();
-                return;
+        MedioPago medio = buscarMedioPago(medioPago);
+        if (medio == null) {
+            System.out.println("Medio de pago no valido: " + medioPago);
+            System.out.println();
+            return;
         }
+        valor = medio.calcularValorFinal(valor);
+        totales.merge(medio.getNombre(), valor, Double::sum);
+        String referencia = medio.generarReferencia();
 
         if (!(registro.cliente instanceof ClienteMensualidad)) {
             registro.cliente.pagar(valor);
@@ -120,11 +115,26 @@ public class ParqueaderoService {
         System.out.println();
     }
 
+    private MedioPago buscarMedioPago(String nombre) {
+        for (MedioPago medio : mediosPago) {
+            if (medio.getNombre().equals(nombre)) {
+                return medio;
+            }
+        }
+        return null;
+    }
+
     public void cerrarCaja() {
-        impresoraReportes.imprimirCierre(totalEfectivo, totalTarjeta, totalNequi);
-        totalEfectivo = 0;
-        totalTarjeta = 0;
-        totalNequi = 0;
+
+        Map<String, Double> cierre = new LinkedHashMap<>();
+
+        for (MedioPago medio : mediosPago) {
+            cierre.put(medio.getEtiquetaCierre(), totales.getOrDefault(medio.getNombre(), 0.0));
+        }
+
+        impresoraReportes.imprimirCierre(cierre);
+
+        totales.clear();
     }
 
     public void generarReporteMensual() {
