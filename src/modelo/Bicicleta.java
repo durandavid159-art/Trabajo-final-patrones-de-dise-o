@@ -7,13 +7,12 @@ public class Bicicleta extends Vehiculo {
     private String codigoFicha;
 
     public Bicicleta(String codigoFicha) {
-        super(null, TIPO);
+        super(TIPO);
         this.codigoFicha = codigoFicha;
     }
 
-    @Override
-    public String getPlaca() {
-        throw new UnsupportedOperationException("Las bicicletas no tienen placa");
+    public String getIdentificador() {
+        return codigoFicha;
     }
 
     public String getCodigoFicha() {

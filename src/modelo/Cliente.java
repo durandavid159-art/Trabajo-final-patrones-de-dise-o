@@ -32,4 +32,16 @@ public class Cliente {
     public double getTotalPagado() {
         return totalPagado;
     }
+
+    public double calcularCobro(double valorBase) {
+        if (estudiante) {
+            return valorBase - (valorBase * 0.10);
+        }
+        return valorBase;
+    }
+
+    public String describirValor(String valorFormateado) {
+        return valorFormateado;
+    }
+
 }

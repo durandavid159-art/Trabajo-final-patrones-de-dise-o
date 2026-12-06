@@ -1,6 +1,5 @@
 package impresion;
 
-import modelo.ClienteMensualidad;
 import modelo.Registro;
 
 public class ImpresoraTiquetes {
@@ -21,11 +20,10 @@ public class ImpresoraTiquetes {
         System.out.println("Entrada:  " + registro.horaEntrada.toLocalTime());
         System.out.println("Salida:   " + registro.horaSalida.toLocalTime());
         System.out.println("Tiempo:   " + horas + " h");
-        if (registro.cliente instanceof ClienteMensualidad) {
-            System.out.println("Valor:    Mensualidad");
-        } else {
-            System.out.println("Valor:    " + FormatoDinero.formatear(registro.valor));
-        }
+
+        String valorFormateado = FormatoDinero.formatear(registro.valor);
+        System.out.println("Valor:    " + registro.cliente.describirValor(valorFormateado));
+
         System.out.println("Pago:     " + registro.medioPago);
         if (!referencia.equals("")) {
             System.out.println("Ref.:     " + referencia);

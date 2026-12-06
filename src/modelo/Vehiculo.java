@@ -1,18 +1,15 @@
 package modelo;
 
-public class Vehiculo {
+public abstract class Vehiculo {
 
-    protected String placa;
-    protected TipoVehiculo tipoVehiculo;
+    protected final TipoVehiculo tipoVehiculo;
 
-    public Vehiculo(String placa, TipoVehiculo tipoVehiculo) {
-        this.placa = placa;
+    public Vehiculo(TipoVehiculo tipoVehiculo) {
+
         this.tipoVehiculo = tipoVehiculo;
     }
 
-    public String getPlaca() {
-        return placa;
-    }
+    public abstract String getIdentificador();
 
     public TipoVehiculo getTipoVehiculo() {
         return tipoVehiculo;

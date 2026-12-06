@@ -8,7 +8,6 @@ import java.util.Map;
 
 import impresion.ImpresoraReportes;
 import impresion.ImpresoraTiquetes;
-import modelo.Bicicleta;
 import modelo.Cliente;
 import modelo.ClienteMensualidad;
 import modelo.Registro;
@@ -39,13 +38,7 @@ public class ParqueaderoService {
 
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
 
-        String identificador;
-
-        if (vehiculo instanceof Bicicleta) {
-            identificador = ((Bicicleta) vehiculo).getCodigoFicha();
-        } else {
-            identificador = vehiculo.getPlaca();
-        }
+        String identificador = vehiculo.getIdentificador();
 
         TipoVehiculo tipo = vehiculo.getTipoVehiculo();
         if (repositorio.contarActivosPorTipo(tipo.getNombre()) >= tipo.getCupos()) {

@@ -1,6 +1,6 @@
 package modelo;
 
-public class Moto extends Vehiculo {
+public class Moto extends VehiculoConPlaca {
 
     public static final TipoVehiculo TIPO = new TipoMoto();
 
