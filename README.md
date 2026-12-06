@@ -26,3 +26,9 @@
 - `TipoCarro`, `TipoMoto` y `TipoBicicleta` la implementan; cada una puede cobrar a su manera.
 - `Carro`, `Moto` y `Bicicleta` declaran su propio tipo.
 - `ParqueaderoService` ya no usa `if` ni `switch` por tipo de vehículo; recibe la lista de tipos desde `Main`.
+
+### OCP, paso 2: medios de pago
+ 
+- `pago/MedioPago`: interfaz con nombre, etiqueta del cierre, valor final y referencia.
+- `PagoEfectivo`, `PagoTarjeta` y `PagoNequi` la implementan; cada una aplica su recargo y su referencia.
+- `ParqueaderoService` ya no usa `switch` por medio de pago; recibe la lista desde `Main`.
