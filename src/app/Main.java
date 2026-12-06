@@ -10,9 +10,11 @@ import modelo.Carro;
 import modelo.Cliente;
 import modelo.ClienteMensualidad;
 import modelo.Moto;
+import notificacion.NotificadorCorreo;
 import pago.PagoEfectivo;
 import pago.PagoNequi;
 import pago.PagoTarjeta;
+import repositorio.RepositorioMemoria;
 import roles.Administrador;
 import roles.Taquillero;
 import servicio.ParqueaderoService;
@@ -21,7 +23,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        ParqueaderoService servicio = new ParqueaderoService(new ImpresoraTiquetes(), new ImpresoraReportes(),
+        ParqueaderoService servicio = new ParqueaderoService(new RepositorioMemoria(), new NotificadorCorreo(), new ImpresoraTiquetes(), new ImpresoraReportes(),
 
         List.of(Carro.TIPO, Moto.TIPO, Bicicleta.TIPO),
         List.of(new PagoEfectivo(), new PagoTarjeta(), new PagoNequi()));

@@ -6,30 +6,35 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import impresion.ImpresoraReportes;
-import impresion.ImpresoraTiquetes;
 import modelo.Cliente;
 import modelo.ClienteMensualidad;
 import modelo.Registro;
 import modelo.TipoVehiculo;
 import modelo.Vehiculo;
-import notificacion.NotificadorCorreo;
 import pago.MedioPago;
-import repositorio.RepositorioMemoria;
+import repositorio.Notificador;
+import repositorio.RepositorioRegistros;
+import repositorio.SalidaReportes;
+import repositorio.SalidaTiquetes;
+import roles.OperacionesAdministracion;
+import roles.OperacionesTaquilla;
 
-public class ParqueaderoService {
+public class ParqueaderoService implements OperacionesTaquilla, OperacionesAdministracion{
 
-    private RepositorioMemoria repositorio = new RepositorioMemoria();
-    private NotificadorCorreo notificador = new NotificadorCorreo();
-    private ImpresoraTiquetes impresora;
-    private ImpresoraReportes impresoraReportes;
-    private List<TipoVehiculo> tiposVehiculo;
+    private final RepositorioRegistros repositorio;
+    private final Notificador notificador;
+    private final SalidaTiquetes impresora;
+    private final SalidaReportes impresoraReportes;
 
+    private final List<TipoVehiculo> tiposVehiculo;
+    private final List<MedioPago> mediosPago;
+    private final Map<String, Double> totales = new LinkedHashMap<>();
 
-    private List<MedioPago> mediosPago;
-    private Map<String, Double> totales = new LinkedHashMap<>();
-
-    public ParqueaderoService(ImpresoraTiquetes impresora, ImpresoraReportes impresoraReportes, List<TipoVehiculo> tiposVehiculo, List<MedioPago> mediosPago) {
+    public ParqueaderoService(RepositorioRegistros repositorio, Notificador notificador,
+            SalidaTiquetes impresora, SalidaReportes impresoraReportes,
+            List<TipoVehiculo> tiposVehiculo, List<MedioPago> mediosPago) {
+        this.repositorio = repositorio;
+        this.notificador = notificador;
         this.impresora = impresora;
         this.impresoraReportes = impresoraReportes;
         this.tiposVehiculo = tiposVehiculo;
