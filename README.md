@@ -19,3 +19,10 @@
 ### SRP, paso 2: cierre de caja y reporte
  
 - `impresion/ImpresoraReportes`: imprime el cierre de caja y el reporte mensual.
+
+### OCP, paso 1: tipos de vehículo
+ 
+- `modelo/TipoVehiculo`: interfaz con nombre, etiqueta del reporte, cupos y cálculo de la tarifa.
+- `TipoCarro`, `TipoMoto` y `TipoBicicleta` la implementan; cada una puede cobrar a su manera.
+- `Carro`, `Moto` y `Bicicleta` declaran su propio tipo.
+- `ParqueaderoService` ya no usa `if` ni `switch` por tipo de vehículo; recibe la lista de tipos desde `Main`.
