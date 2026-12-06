@@ -39,3 +39,8 @@
 - `Bicicleta` ya no lanza `UnsupportedOperationException`.
 - `ClienteMensualidad` ya no anula `pagar` con una excepción: define que su cobro es cero.
 - Se eliminaron las comprobaciones con `instanceof`.
+
+### ISP: interfaces por rol
+ 
+- `OperacionesParqueadero` lo dividi en `OperacionesTaquilla` y `OperacionesAdministracion`.
+- `Taquillero` y `Administrador` implementan solo lo que usan; desaparecen las excepciones y los métodos vacíos.
