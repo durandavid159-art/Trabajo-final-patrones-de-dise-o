@@ -1,5 +1,7 @@
 package impresion;
 
+import java.util.Map;
+
 public class ImpresoraReportes {
 
     public void imprimirCierre(double efectivo, double tarjeta, double nequi) {
@@ -13,11 +15,11 @@ public class ImpresoraReportes {
         System.out.println();
     }
 
-    public void imprimirReporte(int carros, int motos, int bicicletas, double ingresos) {
+    public void imprimirReporte(Map<String, Integer> conteo, double ingresos) {
         System.out.println("====== REPORTE MENSUAL =======");
-        System.out.println("Carros:     " + carros);
-        System.out.println("Motos:      " + motos);
-        System.out.println("Bicicletas: " + bicicletas);
+        for (Map.Entry<String, Integer> linea : conteo.entrySet()) {
+            System.out.printf("%-12s%d%n", linea.getKey() + ":", linea.getValue());
+        }
         System.out.println("Ingresos:   " + FormatoDinero.formatear(ingresos));
         System.out.println("==============================");
         System.out.println();

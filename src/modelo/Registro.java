@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 public class Registro {
 
     public String identificador;
-    public String tipo;
+    public TipoVehiculo tipoVehiculo;
     public Cliente cliente;
     public LocalDateTime horaEntrada;
     public LocalDateTime horaSalida;

@@ -25,11 +25,21 @@ public class RepositorioMemoria {
     public int contarActivosPorTipo(String tipo) {
         int cantidad = 0;
         for (Registro r : registros) {
-            if (r.tipo.equals(tipo) && r.activo) {
+            if (r.tipoVehiculo.getNombre().equals(tipo) && r.activo) {
                 cantidad++;
             }
         }
         return cantidad;
+    }
+
+    public int contarPorTipo(String tipo) {
+        int c = 0;
+        for (Registro r : registros) {
+            if (r.tipoVehiculo.getNombre().equals(tipo)) {
+                c++;
+            }
+        }
+        return c;
     }
 
     public List<Registro> listar() {

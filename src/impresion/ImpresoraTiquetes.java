@@ -7,7 +7,7 @@ public class ImpresoraTiquetes {
     
     public void imprimirEntrada(Registro registro) {
         imprimirEncabezado("      TIQUETE DE ENTRADA");
-        System.out.println("Vehiculo: " + registro.tipo + " " + registro.identificador);
+        System.out.println("Vehiculo: " + registro.tipoVehiculo.getNombre() + " " + registro.identificador);
         System.out.println("Cliente:  " + registro.cliente.getNombre());
         System.out.println("Entrada:  " + registro.horaEntrada.toLocalTime());
         System.out.println("==============================");
@@ -16,7 +16,7 @@ public class ImpresoraTiquetes {
 
     public void imprimirSalida(Registro registro, long horas, String referencia) {
         imprimirEncabezado("      TIQUETE DE SALIDA");
-        System.out.println("Vehiculo: " + registro.tipo + " " + registro.identificador);
+        System.out.println("Vehiculo: " + registro.tipoVehiculo.getNombre() + " " + registro.identificador);
         System.out.println("Cliente:  " + registro.cliente.getNombre());
         System.out.println("Entrada:  " + registro.horaEntrada.toLocalTime());
         System.out.println("Salida:   " + registro.horaSalida.toLocalTime());

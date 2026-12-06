@@ -2,12 +2,17 @@ package servicio;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 import impresion.ImpresoraReportes;
 import impresion.ImpresoraTiquetes;
 import modelo.Bicicleta;
 import modelo.Cliente;
 import modelo.ClienteMensualidad;
 import modelo.Registro;
+import modelo.TipoVehiculo;
 import modelo.Vehiculo;
 import notificacion.NotificadorCorreo;
 import repositorio.RepositorioMemoria;
@@ -18,15 +23,17 @@ public class ParqueaderoService {
     private NotificadorCorreo notificador = new NotificadorCorreo();
     private ImpresoraTiquetes impresora;
     private ImpresoraReportes impresoraReportes;
+    private List<TipoVehiculo> tiposVehiculo;
 
     private double totalEfectivo = 0;
     private double totalTarjeta = 0;
     private double totalNequi = 0;
     private int consecutivoNequi = 1000;
 
-    public ParqueaderoService(ImpresoraTiquetes impresora, ImpresoraReportes impresoraReportes) {
+    public ParqueaderoService(ImpresoraTiquetes impresora, ImpresoraReportes impresoraReportes, List<TipoVehiculo> tiposVehiculo) {
         this.impresora = impresora;
         this.impresoraReportes = impresoraReportes;
+        this.tiposVehiculo = tiposVehiculo;
     }
 
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
@@ -37,31 +44,16 @@ public class ParqueaderoService {
             identificador = vehiculo.getPlaca();
         }
 
-        int cupos;
-        switch (vehiculo.getTipo()) {
-            case "CARRO":
-                cupos = 2;
-                break;
-            case "MOTO":
-                cupos = 3;
-                break;
-            case "BICICLETA":
-                cupos = 5;
-                break;
-            default:
-                System.out.println("Tipo de vehiculo no soportado: " + vehiculo.getTipo());
-                return;
-        }
-
-        if (repositorio.contarActivosPorTipo(vehiculo.getTipo()) >= cupos) {
-            System.out.println("No hay cupo para " + vehiculo.getTipo() + " (" + identificador + ")");
+        TipoVehiculo tipo = vehiculo.getTipoVehiculo();
+        if (repositorio.contarActivosPorTipo(tipo.getNombre()) >= tipo.getCupos()) {
+            System.out.println("No hay cupo para " + tipo.getNombre() + " (" + identificador + ")");
             System.out.println();
             return;
         }
 
         Registro registro = new Registro();
         registro.identificador = identificador;
-        registro.tipo = vehiculo.getTipo();
+        registro.tipoVehiculo = tipo;
         registro.cliente = cliente;
         registro.horaEntrada = hora;
         registro.activo = true;
@@ -83,21 +75,10 @@ public class ParqueaderoService {
             horas = horas + 1;
         }
 
-        double valor;
-        if (registro.tipo.equals("CARRO")) {
-            valor = horas * 4000;
-        } else if (registro.tipo.equals("MOTO")) {
-            valor = horas * 2000;
-        } else if (registro.tipo.equals("BICICLETA")) {
-            valor = horas * 500;
-        } else {
-            valor = 0;
-        }
-
+         double valor = registro.tipoVehiculo.calcularTarifa(horas);
         if (registro.cliente.isEstudiante()) {
             valor = valor - (valor * 0.10);
         }
-
         if (registro.cliente instanceof ClienteMensualidad) {
             valor = 0;
         }
@@ -147,23 +128,17 @@ public class ParqueaderoService {
     }
 
     public void generarReporteMensual() {
-        int carros = 0;
-        int motos = 0;
-        int bicicletas = 0;
+        Map<String, Integer> conteo = new LinkedHashMap<>();
+        for (TipoVehiculo tipo : tiposVehiculo) {
+            conteo.put(tipo.getEtiquetaReporte(), repositorio.contarPorTipo(tipo.getNombre()));
+        }
         double ingresos = 0;
         for (Registro r : repositorio.listar()) {
-            if (r.tipo.equals("CARRO")) {
-                carros++;
-            } else if (r.tipo.equals("MOTO")) {
-                motos++;
-            } else if (r.tipo.equals("BICICLETA")) {
-                bicicletas++;
-            }
             if (!r.activo) {
                 ingresos = ingresos + r.valor;
             }
         }
-        impresoraReportes.imprimirReporte(carros, motos, bicicletas, ingresos);
+        impresoraReportes.imprimirReporte(conteo, ingresos);
     }
 
     public void enviarCorreoPromocional(String mensaje) {
