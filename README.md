@@ -32,3 +32,10 @@
 - `pago/MedioPago`: interfaz con nombre, etiqueta del cierre, valor final y referencia.
 - `PagoEfectivo`, `PagoTarjeta` y `PagoNequi` la implementan; cada una aplica su recargo y su referencia.
 - `ParqueaderoService` ya no usa `switch` por medio de pago; recibe la lista desde `Main`.
+
+### LSP: vehículos y clientes sustituibles
+ 
+- `Vehiculo` solo promete `getIdentificador()`, que todos pueden cumplir; la placa pasa a `VehiculoConPlaca`.
+- `Bicicleta` ya no lanza `UnsupportedOperationException`.
+- `ClienteMensualidad` ya no anula `pagar` con una excepción: define que su cobro es cero.
+- Se eliminaron las comprobaciones con `instanceof`.
