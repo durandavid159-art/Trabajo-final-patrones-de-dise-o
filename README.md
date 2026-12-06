@@ -44,3 +44,10 @@
  
 - `OperacionesParqueadero` lo dividi en `OperacionesTaquilla` y `OperacionesAdministracion`.
 - `Taquillero` y `Administrador` implementan solo lo que usan; desaparecen las excepciones y los métodos vacíos.
+
+### DIP: depender de interfaces
+ 
+- Creo `RepositorioRegistros`, `Notificador`, `SalidaTiquetes` y `SalidaReportes`.
+- `ParqueaderoService` las recibe por el constructor y ya no crea sus dependencias con `new`.
+- `Taquillero` y `Administrador` dependen de las interfaces de su rol.
+- `Main` es el único lugar donde se arma la aplicación.
