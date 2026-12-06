@@ -2,7 +2,9 @@ package impresion;
 
 import java.util.Map;
 
-public class ImpresoraReportes {
+import repositorio.SalidaReportes;
+
+public class ImpresoraReportes implements SalidaReportes{
 
     public void imprimirCierre(Map<String, Double> totales) {
         double total = 0;

@@ -1,8 +1,9 @@
 package impresion;
 
 import modelo.Registro;
+import repositorio.SalidaTiquetes;
 
-public class ImpresoraTiquetes {
+public class ImpresoraTiquetes implements  SalidaTiquetes{
     
     public void imprimirEntrada(Registro registro) {
         imprimirEncabezado("      TIQUETE DE ENTRADA");
