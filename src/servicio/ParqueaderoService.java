@@ -78,14 +78,8 @@ public class ParqueaderoService implements OperacionesTaquilla, OperacionesAdmin
             horas = horas + 1;
         }
 
-        double valor = registro.tipoVehiculo.calcularTarifa(horas);
-        if (registro.cliente.isEstudiante()) {
-            valor = valor - (valor * 0.10);
-        }
-        if (registro.cliente instanceof ClienteMensualidad) {
-            valor = 0;
-        }
-
+        double valorBase = registro.tipoVehiculo.calcularTarifa(horas);
+        double valor = registro.cliente.calcularCobro(valorBase);
         MedioPago medio = buscarMedioPago(medioPago);
         if (medio == null) {
             System.out.println("Medio de pago no valido: " + medioPago);
@@ -95,11 +89,7 @@ public class ParqueaderoService implements OperacionesTaquilla, OperacionesAdmin
         valor = medio.calcularValorFinal(valor);
         totales.merge(medio.getNombre(), valor, Double::sum);
         String referencia = medio.generarReferencia();
-
-        if (!(registro.cliente instanceof ClienteMensualidad)) {
-            registro.cliente.pagar(valor);
-        }
-
+        registro.cliente.pagar(valor);
         registro.horaSalida = hora;
         registro.valor = valor;
         registro.medioPago = medioPago;
