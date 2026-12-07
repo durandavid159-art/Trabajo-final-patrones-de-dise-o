@@ -51,3 +51,13 @@
 - `ParqueaderoService` las recibe por el constructor y ya no crea sus dependencias con `new`.
 - `Taquillero` y `Administrador` dependen de las interfaces de su rol.
 - `Main` es el único lugar donde se arma la aplicación.
+
+## Parte 3. Extensión
+ 
+Solo se crearon clases nuevas, sin condicionales por tipo:
+ 
+- `modelo/TipoCamioneta` y `modelo/Camioneta`: $5.000 por hora o fracción, 1 cupo, línea `Camionetas:` en el reporte.
+- `pago/PagoDaviplata`: sin recargo, referencia `DAVIPLATA-` con consecutivo desde 2001, línea `Daviplata:` en el cierre.
+- `Main` registra las nuevas clases y agrega la entrada y salida de la camioneta JKL321 de Jorge Perez.
+ 
+Ninguna clase existente (servicio, impresoras, interfaces) se modificó; solo `Main`, donde se arma la aplicación.
