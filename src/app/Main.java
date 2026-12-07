@@ -6,11 +6,13 @@ import java.util.List;
 import impresion.ImpresoraReportes;
 import impresion.ImpresoraTiquetes;
 import modelo.Bicicleta;
+import modelo.Camioneta;
 import modelo.Carro;
 import modelo.Cliente;
 import modelo.ClienteMensualidad;
 import modelo.Moto;
 import notificacion.NotificadorCorreo;
+import pago.PagoDaviplata;
 import pago.PagoEfectivo;
 import pago.PagoNequi;
 import pago.PagoTarjeta;
@@ -25,8 +27,8 @@ public class Main {
 
         ParqueaderoService servicio = new ParqueaderoService(new RepositorioMemoria(), new NotificadorCorreo(), new ImpresoraTiquetes(), new ImpresoraReportes(),
 
-        List.of(Carro.TIPO, Moto.TIPO, Bicicleta.TIPO),
-        List.of(new PagoEfectivo(), new PagoTarjeta(), new PagoNequi()));
+        List.of(Carro.TIPO, Moto.TIPO, Bicicleta.TIPO, Camioneta.TIPO),
+        List.of(new PagoEfectivo(), new PagoTarjeta(), new PagoNequi(), new PagoDaviplata()));
         
         Taquillero taquillero = new Taquillero("Pedro", servicio);
         Administrador administrador = new Administrador("Laura", servicio);
@@ -47,6 +49,9 @@ public class Main {
         taquillero.registrarSalida("B-07", LocalDateTime.of(2026, 11, 27, 12, 0), "TARJETA");
         taquillero.registrarSalida("DEF456", LocalDateTime.of(2026, 11, 27, 17, 0), "EFECTIVO");
         taquillero.registrarSalida("ZZZ000", LocalDateTime.of(2026, 11, 27, 17, 5), "EFECTIVO");
+
+        taquillero.registrarEntrada(new Camioneta("JKL321"), jorge, LocalDateTime.of(2026, 11, 27, 13, 0));
+        taquillero.registrarSalida("JKL321", LocalDateTime.of(2026, 11, 27, 15, 30), "DAVIPLATA");
 
         administrador.cerrarCaja();
         administrador.generarReporteMensual();

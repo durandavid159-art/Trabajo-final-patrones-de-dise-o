@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 
 import modelo.Cliente;
-import modelo.ClienteMensualidad;
 import modelo.Registro;
 import modelo.TipoVehiculo;
 import modelo.Vehiculo;
