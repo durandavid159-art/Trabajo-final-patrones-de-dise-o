@@ -2,15 +2,14 @@ package modelo;
 
 public class Bicicleta extends Vehiculo {
 
-    public static final TipoVehiculo TIPO = new TipoBicicleta();
+    private final String codigoFicha;
 
-    private String codigoFicha;
-
-    public Bicicleta(String codigoFicha) {
-        super(TIPO);
+    public Bicicleta(String codigoFicha, TipoVehiculo tipo) {
+        super(tipo);
         this.codigoFicha = codigoFicha;
     }
 
+    @Override
     public String getIdentificador() {
         return codigoFicha;
     }

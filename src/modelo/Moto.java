@@ -2,9 +2,7 @@ package modelo;
 
 public class Moto extends VehiculoConPlaca {
 
-    public static final TipoVehiculo TIPO = new TipoMoto();
-
-    public Moto(String placa) {
-        super(placa, TIPO);
+    public Moto(String placa, TipoVehiculo tipo) {
+        super(placa, tipo);
     }
 }
